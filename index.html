@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Historias con Jaz ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #1a1a1a, #2b2b2b, #111);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    #gameBox {
+        background: rgba(0,0,0,0.6);
+        padding: 30px;
+        border-radius: 20px;
+        width: 500px;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        animation: fadeIn 0.5s;
+    }
+
+    h1 {
+        color: #ff4d6d;
+        margin-bottom: 20px;
+    }
+
+    #text {
+        font-size: 20px;
+        margin-bottom: 20px;
+        min-height: 60px;
+    }
+
+    button {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 12px;
+        background: #ff4d6d;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff1e4d;
+        transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="musicona.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="clickSound">
+    <source src="click.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="reiniciarJuego()">🔄 Reiniciar Juego</button>
+
+<div id="gameBox">
+    <h1>💖 Historias con Jaz 💖</h1>
+
+    <button onclick="playMusic()">🎵 Música On/Off</button>
+
+    <p id="contador"></p>
+    <div id="progressBar" style="background:#333; border-radius:10px; height:10px; margin-bottom:10px;">
+        <div id="progress" style="background:#ff4d6d; height:10px; width:0%; border-radius:10px;"></div>
+    </div>
+
+    <img id="sceneImage" src="" 
+     style="width:100%; height:250px; object-fit:cover; border-radius:15px; margin-bottom:15px;">
+
+    <p id="text"></p>
+
+    <div id="choices"></div>
+
+</div>
+
+
+<script>
+
+let nombre1 = prompt("Nombre jugador 1:");
+let nombre2 = prompt("Nombre jugador 2:");
+
+document.querySelector("h1").innerText =
+    "Historias de " + nombre1 + " y " + nombre2 + " ❤️";
+
+let decisiones = 0;
+
+function playMusic() {
+    const music = document.getElementById("bgMusic");
+    if (music.paused) {
+        music.play();
+    } else {
+        music.pause();
+    }
+}
+
+function reiniciarJuego() {
+    decisiones = 0;
+    current = "menu";
+    render();
+}
+const historias = {
+
+    menu: {
+        text: "Elige una historia:",
+        image:"menu.png",
+        choices: [
+            { text: "💑 La Cita", next: "cita1" },
+            { text: "🧟 Apocalipsis Zombie", next: "zombie1" },
+            { text: "👻 Terror", next: "terror1" },
+            { text: "✈️ Viaje", next: "viaje1" }
+        ]
+    },
+
+    cita1: {
+        text: "Van a salir juntos, ¿a dónde van?",
+        image:"cita1.jpeg",
+        choices: [
+            { text: "🍿 Cine", next: "cita2" },
+            { text: "🍔 Comer", next: "cita113" },
+            { text: "🌳 Parque", next: "cita233" }
+        ]
+    },
+
+    cita2: {
+        text: "Llegan al cine, ¿que pelicula eligen?",
+        image:"cita2.jpeg",
+        choices: [
+            { text: "De Romance", next: "cita3" },
+            { text: "De Terror", next: "cita3" },
+            { text: "De Accion", next: "cita3"}
+        ]
+    },
+
+    cita113: {
+        text: "¿Que comerian?",
+        image:"cit",
+        choices: [
+            { text: "Hamburguesa", next: "cita114" },
+            { text: "Tacos", next: "cita115" },
+            { text: "Boneless", next: "cita116" },
+            { text: "Carne Asada", next: "cita117" }
+        ]
+    },
+
+    cita114: {
+        text: "Llegan a las hamburguesas, ¿que piden?",
+        image:"comer2.png",
+        choices: [
+            { text: "Combo grande", next: "cita150" },
+            { text: "Algo sencillo", next: "cita150" }
+        ]
+    },
+
+    cita115: {
+        text: "Los tacos están buenísimos",
+        image:"comer3.png",
+        choices: [
+            { text: "Pedir más tacos", next: "cita1506" },
+            { text: "Ir por postre", next: "cita155" }
+        ]
+    },
+
+    cita116: {
+        text: "Los boneless pican mucho",
+        image:"comer4.png",
+        choices: [
+            { text: "Aguantarse", next: "cita150" },
+            { text: "Comprar agua", next: "cita150" }
+        ]
+    },
+
+    cita117: {
+        text: "La carne asada está muy buena",
+        image:"comer5.png",
+        choices: [
+            { text: "Comer tranquilos", next: "cita150" },
+            { text: "Ir por postre", next: "cita155" }
+        ]
+    },
+
+    cita155: {
+        text: "Compran un postre y lo comparten 💖",
+        image:"comer7.png",
+        choices: [
+            { text: "Continuar", next: "cita150" }
+        ]
+    },
+
+    cita150: {
+        text: "Terminan de comer, ¿que hacen ahora?",
+        image:"comer6.png",
+        choices: [
+           { text: "Ir al parque", next: "parque1" },
+           { text: "Ir al cine", next: "cita2" },
+           { text: "Ir a casa", next: "cita13" }
+         ]
+    },
+
+    parque1: {
+        text: "Llegan al parque, ¿que quieren hacer?",
+        image:"parque1.png",
+        choices: [
+            { text: "Caminar", next: "parque2" },
+            { text: "Sentarse en una banca", next: "parque3" },
+            { text: "Comprar algo", next: "parque4" }
+        ]
+    },
+
+    parque2: {
+        text: "Mientras caminan ven un lago",
+        image:"parque2.png",
+        choices: [
+            { text: "Acercarse", next: "parque5" },
+            { text: "Seguir caminando", next: "parque6" }
+        ]
+    },
+
+    parque3: {
+        text: "Se sientan y empiezan a platicar",
+        image:"parque3.png",
+        choices: [
+            { text: "Hablar de recuerdos", next: "parqueFinalBueno" },
+            { text: "Quedarse en silencio", next: "parqueFinalNeutral" }
+        ]
+    },
+
+    parque4: {
+        text: "Compran un helado",
+        image:"parque4.png",
+        choices: [
+            { text: "Compartir", next: "parqueFinalBueno" },
+            { text: "Cada quien el suyo", next: "parque6" }
+        ]
+    },
+
+    parque5: {
+        text: "Ven patos en el lago",
+        image:"parque5.png",
+        choices: [
+            { text: "Darles comida", next: "parqueFinalBueno" },
+            { text: "Ignorarlos", next: "parque6" }
+        ]
+    },
+
+    parque6: {
+        text: "Empieza a llover",
+        image:"parque6.png",
+        choices: [
+            { text: "Correr juntos", next: "parqueFinalBueno" },
+            { text: "Irse cada quien", next: "parqueFinalMalo" }
+        ]
+    },
+
+    parqueFinalBueno: {
+        text: "💖 Fue un momento muy bonito juntos en el parque",
+        image:"cfinalmalo.png",
+        final: true
+    },
+
+    parqueFinalNeutral: {
+        text: "🙂 Fue tranquilo pero no pasó mucho",
+        image:"cfinalmalo.png",
+        final: true
+    },
+
+    parqueFinalMalo: {
+        text: "💔 Algo arruinó el momento",
+        image:"cfinalmalo.png",
+        final: true
+    },
+
+    cita3: {
+        text: "Se les antoja comer de todo pero no saben que elegir, ¿que paquete agarras?",
+        image:"cita3.jpeg",
+        choices: [
+            { text: "Paquete 1: 1 palomitas jumbo, 2 refrescos y 1 skwinkles", next: "cita4" },
+            { text: "Paquete 2: 1 palomitas grandes y 1 medianas, 2 refrescos y 1 hotdog", next: "cita4" },
+            { text: "Paquete 3: 2 palomitas medianas, 2 refrescos, 1 nieve y 1 sandwich baguette", next: "cita4"}
+        ]
+    },
+
+    cita4: {
+        text: "Entran a la sala ¿donde eligen sentarse?",
+        image:"cita6.jpeg",
+        choices: [
+            { text: "Abajo, cerca de la pantalla, muy poca gente", next: "cita5" },
+            { text: "En medio, mucha gente", next: "cita5" },
+            { text: "Arriba, masomenitos de gente", next: "cita5"}
+        ]
+    },
+
+    cita5: {
+        text: "La gente cerca de ti no se callan, ¿que haces?",
+        image:"cita5.jpeg",
+        choices: [
+            { text: "Decirles que se callen", next: "cita6" },
+            { text: "Hacerles shhh", next: "cita6" },
+            { text: "Aventarles palomitas", next: "cita700"}
+        ]
+    },
+
+    cita700: {
+        text: "uy...",
+        image:"cita700.jpeg",
+        choices: [
+            { text: "Continuar", next: "cita7" }
+        ]
+    },
+
+    cita6: {
+        text: "Excelente, se callaron",
+        image:"cita6.jpeg",
+        choices: [
+            { text: "Continuar", next: "cita100" }
+        ]
+    },
+
+    cita7: {
+        text: "Parece que se molestaron y empezaron a susurran sobre ustedes...",
+        image:"cita7.jpeg",
+        choices: [
+            { text: "Te paras y se las haces de pedo", next: "cita500" },
+            { text: "Los ignoras y sigues viendo la pelicula", next: "cita100" }
+        ]
+    },
+
+    cita500: {
+        text: "/////",
+        image:"cita500.jpeg",
+        choices: [
+            { text: "Continuar", next: "final1" }
+        ]
+    },
+
+    cita100: {
+        text: "Continuan viendo la pelicula tranquilamente",
+        image:"cita100.jpeg",
+        choices: [
+            { text: "Continuar", next: "cita8" }
+        ]
+    },
+
+    cita8: {
+        text: "Le da frio a Jaz/Diego, ¿que harias?",
+        image:"cita8.jpeg",
+        choices: [
+            { text: "Le prestas un rato tu sueter", next: "cita110" },
+            { text: "Lo(a) abrazas", next: "cita10" },
+        ]
+    },
+
+    cita110: {
+        text: "Genial ya no tiene tanto frio.",
+        image:"cita9.jpeg",
+        choices: [
+            { text: "Continuar", next: "cita9" }
+        ]
+    },
+
+    cita9: {
+        text: "Te da frio a ti ahora",
+        image:"cita11.jpeg",
+        choices: [
+            { text: "Le pides el sueter", next: "cita11" },
+            { text: "Le pides que te abrace", next: "cita10" },
+            { text: "No dices nada y te aguantas el frio", next: "cita12" }
+        ]
+    },
+
+    cita10: {
+        text: "Buena eleccion, ahora los dos estan comodos y sin frio",
+        image:"cita10.jpeg",
+        choices: [
+            { text: "Continuar", next: "cita77" }
+        ]
+    },
+
+    cita77: {
+        text: "Un momento!...¿De que trataba su pelicula?",
+        image:"cita77.jpeg",
+        choices: [
+            { text: "Romance", next: "cita12" },
+            { text: "Terror", next: "cita30" },
+            { text: "Accion", next: "cita12" }
+        ]
+    },
+
+    cita11: {
+        text: "Te lo regresa, te mira raro y el ambiente quedo incomodo",
+        image:"cita109.jpeg",
+        choices: [
+            { text: "Continuar", next: "cita12" }
+        ]
+    },
+
+    cita30: {
+        text: "Las escenas estan muy fuertes y con el volumen del sonido te empieza a dar miedo, ¿que harias?",
+        image:"cita30.jpeg",
+        choices: [
+            { text: "Te escondes y te esperas a que termine la pelicula", next: "cita56" },
+            { text: "Abrazas a Diego/Jaz", next: "cita44" },
+            { text: "Le pides a Diego/Jaz ir a otro lado", next: "cita45"}
+        ]
+    },
+
+    cita56: {
+        text: "Diego se rie y te abraza",
+        image:"cita56.jpeg",
+        choices: [
+            { text: "Continuar", next: "cita68" }
+        ]
+    },
+
+    cita44: {
+        text: "Diego te abraza fuerte para cubrir tu miedo",
+        image:"cita10.jpeg",
+        choices: [
+            { text: "Continuar", next: "cita68" }
+        ]
+    },
+
+    cita45: {
+        text: "Se incomoda un poco pero igual se van",
+        image:"cita45.jpeg",
+        choices: [
+            { text: "Continuar", next: "cita12" }
+        ]
+    },
+
+    cita68: {
+        text: "En el cine se va la luz, ¿que harian? 😨",
+        image:"cita2.png",
+        choices: [
+            { text: "Pedir ayuda", next: "cita89" },
+            { text: "Esperar juntos", next: "cita80" },
+            { text: "Salirse", next: "cita12"}
+        ]
+    },
+
+    cita89: {
+        text: "¿A quien irias a pedirle ayuda?",
+        image:"cita2.png",
+        choices: [
+            { text: "A los cajeros", next: "cita71" },
+            { text: "A un empleado general", next: "cita72" },
+            { text: "Al de limpieza", next: "cita73"}
+        ]
+    },
+
+    cita71: {
+        text: "Estan todos ocupados y no te atienden",
+        image:"cita10.png",
+        choices: [
+            { text: "Continuar", next: "cita75" }
+        ]
+    },
+
+    cita72: {
+        text: "Te ayuda y va y soluciona el problema",
+        image:"cita10.png",
+        choices: [
+            { text: "Continuar", next: "cita76" }
+        ]
+    },
+
+    cita73: {
+        text: "Se saca de onda y te ignora jaja",
+        image:"cita10.png",
+        choices: [
+            { text: "Continuar", next: "cita79" }
+        ]
+    },
+
+    cita75: {
+        text: "¿Ahora que hacen?",
+        image:"cita2.png",
+        choices: [
+            { text: "Se salen del cine", next: "cita12" },
+            { text: "Se pelean con los cajeros", next: "final1" },
+            { text: "Regresan a la sala y esperan", next: "cita80"}
+        ]
+    },
+
+    cita79: {
+        text: "¿Ahora que hacen?",
+        image:"cita2.png",
+        choices: [
+            { text: "Se salen del cine", next: "cita12" },
+            { text: "Se pelean con el de limpieza por ignorarlos", next: "final1" },
+            { text: "Regresan a la sala y esperan", next: "cita80"}
+        ]
+    },
+
+    cita80: {
+        text: "Se tardan y ves que mucha gente se empieza a salir, ¿que harian?",
+        image:"cita2.png",
+        choices: [
+            { text: "Salirse tambien", next: "cita12" },
+            { text: "Dejar que se salgan y esperar para terminar de ver la pelicula", next: "cita93" },
+        ]
+    },
+
+    cita12: {
+        text: "Salen del cine y no saben que hacer ahora...",
+        image:"cita2.png",
+        choices: [
+            { text: "Regresamos a casa de Diego", next: "cita13" },
+            { text: "Regresamos a casa de Jaz", next: "cita13"},
+            { text: "Vamos a caminar un rato y ver tiendas", next: "cita15"}
+        ]
+    },
+
+    cita93: {
+        text: "Quedaron pocos en la sala",
+        image:"cita2.png",
+        choices: [
+            { text: "Terminan de ver la pelicula tranquilamente", next: "cita94" },
+            { text: "Se olvidan y se ponen a platicar de cualquier cosa", next: "cita95" }
+        ]
+    },
+
+    cita94: {
+        text: "Que bien!, la pelicula les gusto",
+        image:"cita10.png",
+        choices: [
+            { text: "Continuar", next: "cita12" }
+        ]
+    },
+
+    cita95: {
+        text: "Parece que empieza a ponerse interesante la cosa...",
+        image:"cita10.png",
+        choices: [
+            { text: "Continuar", next: "cita96" }
+        ]
+    },
+
+    cita96: {
+        text: "¿que harian?",
+        image:"cita10.png",
+        choices: [
+            { text: "Siguen viendo la pelicula", next: "cita94" },
+            { text: "Dejan que el ambiente crezca un poco", next: "cita97" },
+            { text: "Se salen del cine", next: "cita12" }
+        ]
+    },
+
+    cita97: {
+        text: "Upss parece que los vieron!",
+        image:"cita10.png",
+        choices: [
+            { text: "Continuar", next: "final1" }
+        ]
+    },
+
+    cita13: {
+        text: "Llegan a casa, ¿que quieren hacer?",
+        image:"cita2.png",
+        choices: [
+            { text: "Ver otra pelicula", next: "cita17" },
+            { text: "Jugar algun juego", next: "cita18" },
+            { text: "Dormir juntos", next: "final2"}
+        ]
+    },
+
+    cita15: {
+        text: "Se aburren y se quieren ir, ¿a donde van?",
+        image:"cita2.png",
+        choices: [
+            { text: "Diego lleva a Jaz a su casa y luego se regresa a la suya", next: "final3" },
+            { text: "Cada quien se va a su casa", next: "final4" },
+            { text: "Se van juntos a la casa de alguno de los dos", next: "cita13"}
+        ]
+    },
+
+    cita17: {
+        text: "¿Que pelicula ven?",
+        image:"cita2.png",
+        choices: [
+            { text: "Una de Disney", next: "final5" },
+            { text: "De accion", next: "final6" },
+            { text: "Algo de comedia", next: "final7"}
+        ]
+    },
+
+    cita18: {
+        text: "Que prefieren jugar?",
+        image:"cita2.png",
+        choices: [
+            { text: "Juegos de mesa", next: "final8" },
+            { text: "Xbox o PlayStation", next: "final9" },
+            { text: "Improvisan con algun juego de parejas", next: "final10"}
+        ]
+    },
+
+    final1: {
+        text: "Que mal!, los sacaron de la sala.",
+        image:"final1.jpeg",
+        final: true
+    },
+
+    final2: {
+        text: "Genial, los dos se dieron mucho cariño y durmieron muy tranquilos y felices.",
+        image:"cfinalmalo.png",
+        final: true
+    },
+
+    final3: {
+        text: "La cita no fue buena.",
+        image:"cfinalmalo.png",
+        final: true
+    },
+
+    final4: {
+        text: "La cita fue un fracaso total.",
+        image:"cfinalmalo.png",
+        final: true
+    },
+
+    final5: {
+        text: "Genial!, los dos se entretuvieron mucho y salvaron la cita.",
+        image:"cfinalmalo.png",
+        final: true
+    },
+
+    final6: {
+        text: "Una eleccion no tan mala, pero se quedaron dormidos.",
+        image:"cfinalmalo.png",
+        final: true
+    },
+
+    final7: {
+        text: "Que bien!, los dos se divirtieron mucho y tuvieron un dia perfecto.",
+        image:"cfinalmalo.png",
+        final: true
+    },
+
+    final8: {
+        text: "Diego gana en todo y Jaz termina enojada.",
+        image:"cfinalmalo.png",
+        final: true
+    },
+
+    final9: {
+        text: "Los dos se divierten y terminan muy entretenidos.",
+        image:"cfinalmalo.png",
+        final: true
+    },
+
+    final10: {
+        text: "Jaz gana en todo y Diego termina enojado.",
+        image:"cfinalmalo.png",
+        final: true
+    },
+
+    zombie1: {
+        text: "Hay un apocalipsis zombie 😱",
+        image:"zombie1.png",
+        choices: [
+            { text: "Ir al súper", next: "zombie2" },
+            { text: "Quedarse en casa", next: "zombie3" }
+        ]
+    },
+
+    zombie2: {
+        text: "El súper está lleno de zombies",
+        image:"zombie2.png",
+        choices: [
+            { text: "Correr", next: "zombieFinalMalo" },
+            { text: "Esconderse", next: "zombie4" }
+        ]
+    },
+
+    zombie3: {
+        text: "Se acaba la comida 😬",
+        image:"zombie3.png",
+        choices: [
+            { text: "Salir", next: "zombieFinalMalo" },
+            { text: "Racionar", next: "zombie4" }
+        ]
+    },
+
+    zombie4: {
+        text: "Encuentran refugio",
+        image:"zombie4.png",
+        choices: [
+            { text: "Quedarse juntos", next: "zombieFinalBueno" }
+        ]
+    },
+
+    zombieFinalBueno: {
+        text: "🧠 Sobrevivieron juntos.",
+        image:"zfinalbueno.png",
+        final: true
+    },
+
+    zombieFinalMalo: {
+        text: "💀 Los zombies ganaron.",
+        image:"zfinalmalo.png",
+        final: true
+    },
+
+    terror1: {
+        text: "Están en una casa abandonada...",
+        image:"terror1.png",
+        choices: [
+            { text: "Subir escaleras", next: "terror2" },
+            { text: "Ir al sótano", next: "terror3" }
+        ]
+    },
+
+    terror2: {
+        text: "Escuchan pasos arriba 😰",
+        image:"terror2.png",
+        choices: [
+            { text: "Investigar", next: "terrorFinalMalo" },
+            { text: "Esconderse", next: "terror4" }
+        ]
+    },
+
+    terror3: {
+        text: "Algo se mueve en la oscuridad...",
+        image:"terror3.png",
+        choices: [
+            { text: "Encender luz", next: "terrorFinalMalo" },
+            { text: "Salir corriendo", next: "terror4" }
+        ]
+    },
+
+    terror4: {
+        text: "Logran escapar 😱",
+        image:"terror4.png",
+        choices: [
+            { text: "Correr juntos", next: "terrorFinalBueno" }
+        ]
+    },
+
+    terrorFinalBueno: {
+        text: "👻 Sobrevivieron al terror.",
+        image:"tfinalbueno.png",
+        final: true
+    },
+
+    terrorFinalMalo: {
+        text: "💀 Algo los atrapó...",
+        image:"tfinalmalo.png",
+        final: true
+    },
+
+    viaje1: {
+        text: "Ganaron un viaje 🎉 ¿a dónde van?",
+        image:"viaje1.png",
+        choices: [
+            { text: "🏝️ Playa", next: "viaje2" },
+            { text: "🌲 Bosque", next: "viaje3" }
+        ]
+    },
+
+    viaje2: {
+        text: "En la playa se pierde el hotel",
+        image:"viaje2.png",
+        choices: [
+            { text: "Buscar ayuda", next: "viaje4" },
+            { text: "Explorar", next: "viajeFinalMalo" }
+        ]
+    },
+
+    viaje3: {
+        text: "En el bosque se pierden 😬",
+        image:"viaje3.png",
+        choices: [
+            { text: "Seguir caminando", next: "viajeFinalMalo" },
+            { text: "Quedarse", next: "viaje4" }
+        ]
+    },
+
+    viaje4: {
+        text: "Encuentran un lugar bonito juntos",
+        image:"viaje4.png",
+        choices: [
+            { text: "Disfrutar", next: "viajeFinalBueno" }
+        ]
+    },
+
+    viajeFinalBueno: {
+        text: "💖 Fue un viaje increíble.",
+        image:"vfinalbueno.png",
+        final: true
+    },
+
+    viajeFinalMalo: {
+        text: "😵 Se perdieron completamente.",
+        image:"vfinalmalo.png",
+        final: true
+    }
+
+};
+
+let current = "menu";
+
+function mostrarFinal(textoFinal) {
+    document.getElementById("text").innerText =
+        textoFinal +
+        "\n\nDecisiones tomadas: " + decisiones +
+        "\nJugadores: " + nombre1 + " y " + nombre2;
+
+    document.getElementById("contador").innerText = "";
+
+    document.getElementById("sceneImage").src = "final1.jpeg";
+
+    document.getElementById("choices").innerHTML = "";
+
+    const btn = document.createElement("button");
+    btn.innerText = "Volver al menú";
+    btn.onclick = () => {
+        decisiones = 0;
+        current = "menu";
+        render();
+    };
+
+    document.getElementById("choices").appendChild(btn);
+}
+
+function render() {
+    const escena = historias[current];
+
+    if (escena.final) {
+        mostrarFinal(escena.text);
+        return;
+    }
+
+    document.getElementById("text").innerText = escena.text;
+    document.getElementById("contador").innerText =
+        "Decisiones tomadas: " + decisiones;
+    document.getElementById("progress").style.width =
+        Math.min(decisiones * 10, 100) + "%";
+
+    if (escena.image) {
+        document.getElementById("sceneImage").src = escena.image;
+    } else {
+        document.getElementById("sceneImage").src = "";
+    }
+
+    const choicesDiv = document.getElementById("choices");
+    choicesDiv.innerHTML = "";
+
+    escena.choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.innerText = choice.text;
+        btn.onclick = () => {
+            const sound = document.getElementById("clickSound");
+            sound.currentTime = 0;
+            sound.play();
+            decisiones++;
+            current = choice.next;
+            render();
+    };
+    choicesDiv.appendChild(btn);
+ });
+}
+
+render();
+
+</script>
+
+</body>
+</html>
